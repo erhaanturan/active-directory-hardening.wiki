@@ -239,8 +239,15 @@ Etki alanında bazı grupların yetkileri diğerlerinden daha fazla öneme sahip
 ### 19. Hiçbir Gruba Üye Olmayan Kullanıcı Hesapları
 Grup üyeliği bulunmayan kullanıcı hesapları tespit edilmelidir. 
 
+`$DomainsAdminsDn = (Get-ADGroup 'Domain Admins').DistinguishedName`
+`Get-ADUser -Filter { -not (memberof -eq $DomainsAdminsDn) }`
+`# OR`
+`Get-ADUser -LDAPFilter "(!(memberof=$DomainsAdminsDn))"`
+
 ### 20. Üyesi Olmayan Gruplar
 İçerisinde hiçbir üyesi olmayan, boş gruplar tespit edilmelidir. 
+
+`Get-ADGroup -Filter {GroupCategory -eq 'Security'} | ?{@(Get-ADGroupMember $_).Length -eq 0}`
 
 ### 21. İsimlendirme Standardına Uymayan Gruplar
 Kullanıcı hesaplarında olduğu gibi, kurum tarafından oluşturulmuş olan isimlendirme standardına uygulan gruplar tespit edilmelidir.
@@ -251,17 +258,28 @@ Etki alanında kullanıcı yerine, grup ve rol bazlı bir yetkilendirme yapılma
 ### 23. Uzun Süredir Kullanılmayan Bilgisayar Hesapları
 Kullanıcı hesaplarında olduğu gibi, uzun süredir kullanılmayan bilgisayar hesapları tespit edilmelidir.
 
+`$then = (Get-Date).AddDays(-60) # The 60 is the number of days from today since the last logon.`
+
+`Get-ADComputer -Property Name,lastLogonDate -Filter {lastLogonDate -lt $then} | FT Name,lastLogonDate`
+
 ### 24. Adı Standarta Uymayan Bilgisayar Hesapları
 Kullanıcı hesaplarında ve gruplarda olduğu gibi, kurum tarafından oluşturulmuş olan isimlendirme standardına uygulan gruplar tespit edilmelidir.
 
 ### 25. Devre Dışı Bırakılmış Bilgisayar Hesapları
 Kullanıcı hesaplarında olduğu gibi, devre dışı (disabled) bırakılmış olan bilgisayar hesapları tespit edilmelidir.
 
+`Get-QADComputer -ldapFilter ‘(userAccountControl:1.2.840.113556.1.4.803:=2)’`
+
 ### 26. “Computers” Konteynırında Bulunan Bilgisayar Hesapları
 “Users” konteynırında bulunan kullanıcı hesaplarında olduğu gibi, “Computers” konteynırında bulunan bilgisayar hesapları tespit edilmelidir.
 
+`Get-ADComputer -Filter * -Properties MemberOf | Where-Object { $_.MemberOf -NotIn "{CN=GROUP NAME,OU=Computer Groups,OU=Groups,DC=DOMAIN,DC=local}" }`
+
 ### 27. İçerisinde Nesne Bulunmayan Yapısal Birimler
 Gruplarda olduğu gibi, içerisinde hiçbir üyesi olmayan, boş yapısal birimler (OU) tespit edilmelidir. 
+
+`Get-ADOrganizationalUnit -Filter * | `
+`Where-Object {-not ( Get-ADObject -Filter * -SearchBase $_.Distinguishedname -SearchScope OneLevel -ResultSetSize 1 )}`
 
 ### 28. Adı Standarta Uymayan Yapısal Birimler
 Kullanıcı ve bilgisayar hesaplarında, gruplarda olduğu gibi, kurum tarafından oluşturulmuş olan isimlendirme standardına uygulan gruplar tespit edilmelidir.
