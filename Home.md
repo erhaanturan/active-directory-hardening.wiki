@@ -83,7 +83,8 @@ Kerberos v5 kimlik doğrulama sistemi network servislerine erişim için ticket 
 
 ## Active Directory Bilinmesi Gereken Kavramlar
 
-* Organizational unit (Ou) nedir?
+**Organizational unit (Ou) nedir?**
+
 * Organizational unit (Ou) domain içerisinde kullanıcı, grup ve bilgisayarların yer aldığı konteynerlardır.
 * Organizational unit (Ou)'ların kullanım alanları
 
@@ -92,15 +93,19 @@ Kerberos v5 kimlik doğrulama sistemi network servislerine erişim için ticket 
 3. Nesneleri saklamak
 
 **Distinguished name nedir?**
+
 Active directory içindeki her bir nesne kendisini ayırt edecek bir ada sahiptir. Bu ada “distinguished name” denir. Distinguished adlar nesnenin bulunduğu domain'i tanımlar.
 
 **Principal name nedir?**
+
 User principal name kullanıcını logon adı ve domain adından oluşur. Örneğin nedir.com domaini içindeki Eray adlı kullanıcın'ın adı Eray@nedir.com olabilir. User principal name network'e dahil olmak için kullanılanılır.
 
 **Globally unique identifier nedir?**
+
 Wındows 2000 yaratılan her bir nesneye 128-bitlik bir GUID (Globally Unique Identifier) atar. GUID, tek bir tane olduğu garanti edilen 128-bit'lik numaradır. Nesneler oluşturulduğunda atanmış bir GUlD'e sahip olurlar. Nesne yer değiştirmiş de olsa adı da değiştirilse GUID hiç¬bir zaman değiştirilemez. Uygulamalar nesnenin GUlD'ini saklayabilir ve o anki domain bilgisi ne olursa olsun nesneye erişim kesinleşir.
 
 **Kerberos nedir?**
+
 Kerberos domain içinde kimlik doğrulama (authentication) için kullanılan bir kimlik doğrulama protokolüdür.
 Active directory kurulumu için gerekli ekipmanlar nelerdir?
 
@@ -156,6 +161,7 @@ Parola politikası sebebiyle, kurumlarda çok sık karşılaşılan bir durum ol
 
 ### 10. Süresi Geçmiş Kullanıcı Hesapları
 Kurum politikası gereği bazı kullanıcı hesapları (danışman, sistem destek, stajyer vs) süreli olarak oluşturulabilmektedir. Bu süre sonrasında bu hesaplar ile işlem yapılamamaktadır. Kurumda süresi geçmiş olan (expire) kullanıcı hesapları tespit edilmelidir.
+
 
 ### 11. İşten Ayrılmış Kullanıcı Hesapları
 Kurumların çoğunda merkezi kimlik yönetimi henüz tam anlamıyla aktif bir şekilde kullanılmamaktadır. İşten ayrılmış olan kullanıcı hesabı ile gerçekleştirilebilecek işlemler sonucunda  kurum ve kurum çalışanları zor durumda kalabilmektedir. Bu sebeple, kurum ile ilişkisi kesilen kullanıcı hesapları tespit edilmelidir. Bunun yanında yetkilendirme işlemleri için kullanıcıdan bağımsız tasarımların kullanılması güvenliği arttırmaktadır.
