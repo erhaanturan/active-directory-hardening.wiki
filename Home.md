@@ -143,7 +143,7 @@ Kurum içerisinde uzun bir süre (3 hafta gibi) oturum açmayan kullanıcı hesa
 
 Belli bir süredir (90 gündür) inaktif olan kullanıcıları listeler:
 
-Search-ADAccount -AccountInactive -DateTime 10/15/2016 | where {$_.ObjectClass -eq 'user'} | FT Name,ObjectClass –A
+`Search-ADAccount -AccountInactive -DateTime 10/15/2016 | where {$_.ObjectClass -eq 'user'} | FT Name,ObjectClass –A`
 
 İlgili tarihten beri (10/15/2016 den beri) inaktif olan kullanıcıları listeler:
 
