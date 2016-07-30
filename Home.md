@@ -78,25 +78,27 @@ Kerberos v5 kimlik doğrulama sistemi network servislerine erişim için ticket 
 
 # Active Directory Bilinmesi Gereken Kavramlar
 
-Organizational unit (Ou) nedir?
-Organizational unit (Ou) domain içerisinde kullanıcı, grup ve bilgisayarların yer aldığı konteynerlardır.
-Organizational unit (Ou)'ların kullanım alanları
+* Organizational unit (Ou) nedir?
+* Organizational unit (Ou) domain içerisinde kullanıcı, grup ve bilgisayarların yer aldığı konteynerlardır.
+* Organizational unit (Ou)'ların kullanım alanları
+
 1. Yönetimi delege etmek
 2. Group policy sayesinde kısıtlamalar yapmak
 3. Nesneleri saklamak
 
-
-Kaynak: http://activedirectory.nedir.com/#ixzz4FF6sRku7
-
 **Distinguished name nedir?**
 Active directory içindeki her bir nesne kendisini ayırt edecek bir ada sahiptir. Bu ada “distinguished name” denir. Distinguished adlar nesnenin bulunduğu domain'i tanımlar.
+
 **Principal name nedir?**
 User principal name kullanıcını logon adı ve domain adından oluşur. Örneğin nedir.com domaini içindeki Eray adlı kullanıcın'ın adı Eray@nedir.com olabilir. User principal name network'e dahil olmak için kullanılanılır.
+
 **Globally unique identifier nedir?**
 Wındows 2000 yaratılan her bir nesneye 128-bitlik bir GUID (Globally Unique Identifier) atar. GUID, tek bir tane olduğu garanti edilen 128-bit'lik numaradır. Nesneler oluşturulduğunda atanmış bir GUlD'e sahip olurlar. Nesne yer değiştirmiş de olsa adı da değiştirilse GUID hiç¬bir zaman değiştirilemez. Uygulamalar nesnenin GUlD'ini saklayabilir ve o anki domain bilgisi ne olursa olsun nesneye erişim kesinleşir.
+
 **Kerberos nedir?**
 Kerberos domain içinde kimlik doğrulama (authentication) için kullanılan bir kimlik doğrulama protokolüdür.
 Active directory kurulumu için gerekli ekipmanlar nelerdir?
+
 1. Ntfs dosya sistemi ile biçimlendirilmiş bir harddisk yada harddisk bölümü,
 2. En az 250 Mb boş harddisk alanı,
 3. Sunucu işletim sistemi,
