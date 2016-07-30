@@ -138,26 +138,61 @@ Ortak hesap kullanımı özellikle yardım masası veya teknik destek gibi vardi
 ### 2. Uzun Süredir Oturum Açmamış Kullanıcı Hesapları
 Kurum içerisinde uzun bir süre (3 hafta gibi) oturum açmayan kullanıcı hesapları tespit edilmelidir. Bu süre kurum politikasına göre değişiklik gösterebilir. Tatil izinleri, yurt dışı gezileri gibi durumlar göz önüne alınarak bu süre ve kapsam belirlenmelidir.
 
+
+`Search-ADAccount -AccountInactive -TimeSpan 90.00:00:00 | where {$_.ObjectClass -eq 'user'} | FT Name,ObjectClass –A`
+
+Belli bir süredir (90 gündür) inaktif olan kullanıcıları listeler:
+
+Search-ADAccount -AccountInactive -DateTime 10/15/2016 | where {$_.ObjectClass -eq 'user'} | FT Name,ObjectClass –A
+
+İlgili tarihten beri (10/15/2016 den beri) inaktif olan kullanıcıları listeler:
+
 ### 3. Parolasını Hiç Değiştirmemiş Olan Kullanıcı Hesapları
 Bir çok kurumda bir kullanıcı hesabı oluşturulurken standart bir parola ile oluşturulurlar. Bu parola o hesabın sahibi olan kullanıcı tarafından ilk oturumda değiştirilmesi gerekmektedir. Parolasını hiç değiştirmemiş olan kullanıcı hesapları tespit edilmelidir.
+
+`Search-ADAccount -PasswordNeverExpires | FT Name,ObjectClass -A`
 
 ### 4. Uzun Süredir Parolasını Değiştirmeyen Kullanıcı Hesapları
 Kurum politikasına uygun olacak şekilde kurum içerisinde bir parola politikası oluşturulmalı ve uygulanmalıdır. Parola politikasında parola değiştirme süresi için uygun bir değer verilmelidir. Belirlenen süre boyunca parolasını değiştirmeyen kullanıcı hesapları tespit edilmelidir. Uzun süredir parolasını değiştirmeyen ve parolası saldırganlar tarafından bir şekilde ele geçirilmiş olan bu kullanıcı hesapları etki alanına karşı gerçekleştirilebilecek sonraki saldırılarda kullanılabilmektedir.
 
+`Search-ADAccount –PasswordExpired`
+
+Passwordu expire olmuş userları listeler.
+
+`Get-ADUser -filter {Enabled -eq $True -and PasswordNeverExpires -eq $False} –Properties “DisplayName”, “msDS-UserPasswordExpiryTimeComputed” |`
+`Select-Object -Property “Displayname”,@{Name=“ExpiryDate”;Expression={[datetime]::FromFileTime($_.“msDS-UserPasswordExpiryTimeComputed”)}}`
+
+Şifrelerin expire date'lerini listeler.
+
 ### 5. Parolasını Değiştiremeyen Kullanıcı Hesapları
 Uygulama/servis kullanıcıları veya belirli sebeplerle bazı kullanıcı hesaplarının parolalarının değiştirilmemesi gerekebilmektedir. Parolasını değiştiremeyen kullanıcı hesapları tespit edilmelidir.
+
+`Get-ADUser -Filter * -Properties CannotChangePassword -SearchBase “DC=mydomain,DC=com”| where {$_.CannotChangePassword} | sort-object {$_.samAccountName} | Select samAccountName﻿`
 
 ### 6. Parola Değiştirmesi Zorunlu Olmayan Kullanıcı Hesapları
 Başta uygulama ve servis kullanıcı hesapları olmak üzere, parola politikasına rağmen parola değiştirmesi zorunlu olmayan kullanıcı hesapları tespit edilmelidir. 
 
+`Search-ADAccount -PasswordNeverExpires | FT Name,ObjectClass -A`
+
 ### 7. Parolası Sona Ermeyen Kullanıcı Hesapları
 Parola politikasına rağmen parolası sona ermeyen kullanıcı hesapları tespit edilmelidir. Özellikle uygulama ve servis kullanıcı hesaplarında görülen bu durum saldırı yüzeyini arttırmaktadır.
 
+`Search-ADAccount -PasswordNeverExpires | FT Name,ObjectClass -A`
+
 ### 8. Parolası Olmayan Kullanıcı Hesapları
-Parola politikası sebebiyle, kurumlarda çok sık karşılaşılan bir durum olmasa da, parolası boş olan kullanıcı hesaplarının varlığı tespit edilmelidir.
+Parola politikası sebebiyle, kurumlarda çok sık karşılaşılan bir durum olmasa da, parolası boş olan kullanıcı hesaplarının varlığı tespit edilmelidir ve zorunlu hale getirilmelidir.
+
+`$Users = Get-ADUser -searchscope subtree -ldapfilter "(&(objectCategory=User)(userAccountControl:1.2.840.113556.1.4.803:=32))" `
+`$newPassword = (Read-Host -Prompt "Provide New Password" -AsSecureString)`
+
+`foreach ($user in $Users)`
+    `{`
+    `Set-ADAccountPassword -Identity $User.samaccountname -NewPassword $newPassword -Reset`
+    `Set-ADAccountControl $User.samaccountname -PasswordNotRequired $false`
+    `}`
 
 ### 9. Parolası Olmak Zorunda Olmayan Kullanıcı Hesapları
-Önceki kontrol maddesine benzer olarak, parolası olmak zorunda olmayan kullanıcı hesapları tespit edilmelidir.
+Önceki kontrol maddesine benzer olarak, parolası olmak zorunda olmayan kullanıcı hesapları tespit edilmelidir.Yukarıdaki script kullanılabilir.
 
 ### 10. Süresi Geçmiş Kullanıcı Hesapları
 Kurum politikası gereği bazı kullanıcı hesapları (danışman, sistem destek, stajyer vs) süreli olarak oluşturulabilmektedir. Bu süre sonrasında bu hesaplar ile işlem yapılamamaktadır. Kurumda süresi geçmiş olan (expire) kullanıcı hesapları tespit edilmelidir.
@@ -170,26 +205,36 @@ Powershell komutu expire olmuş accountları listeler.
 ### 11. İşten Ayrılmış Kullanıcı Hesapları
 Kurumların çoğunda merkezi kimlik yönetimi henüz tam anlamıyla aktif bir şekilde kullanılmamaktadır. İşten ayrılmış olan kullanıcı hesabı ile gerçekleştirilebilecek işlemler sonucunda  kurum ve kurum çalışanları zor durumda kalabilmektedir. Bu sebeple, kurum ile ilişkisi kesilen kullanıcı hesapları tespit edilmelidir. Bunun yanında yetkilendirme işlemleri için kullanıcıdan bağımsız tasarımların kullanılması güvenliği arttırmaktadır.
 
+`Disable-ADAccount -Identity burak ugur `
+
+ AD kullanıcı hesabını devre dışı(disable) bırakır.
+
 ### 12. Kurum Personeli Olmayan Kullanıcı Hesapları
 Danışmanlık, sistem destek, stajyerlik gibi sebeplerle etki alanında oluşturulan kullanıcı hesapları tespit edilmelidir. Bu hesaplar oluşturulurken süreli bir şekilde oluşturulması tavsiye edilmektedir. Ayrıca bu hesaplar için özel yapısal birimlerin (OU) oluşturulması ve bu OU altındaki nesnelere sıkılaştırılmış grup ilkelerinin uygulanması tavsiye edilmektedir.
 
 ### 13. Users” Konteynırında Bulunan Kullanıcı Hesapları
 Bir kullanıcı oluşturulduğunda varsayılan olarak “Users” adlı verilen konteynır altında oluşmaktadır. Bir konteynır içerisindeki nesnelere varsayılan grup ilkeleri uygulandığı için “Users” altında kullanıcı hesabının bulunması kontrol eksiliğine sebep olmaktadır. Bu sebeple, “Users” konteynırında bulunan kullanıcı hesapları tespit edilmelidir. Etki alanına yeni eklenen kullanıcı hesapları üzerindeki denetimleri arttırmak için ve etki alanına eklenen ancak henüz faal olmayan nesneleri daha iyi takip edebilmek için; bu hesapların sıkılaştırılmış bir OU altında oluşturulması tavsiye edilmektedir. Kullanıcı hesabı ile işlem yapıldıktan ve grup ilkesi alındıktan sonra ilgili OU altına eklenmesi güvenliği arttırmaktadır. 
 
+`(!(|(memberof=CN=Group1,dc=domain,dc=com)(memberof=CN=Group3,dc=domain,dc=com)(memberof=CN=Group3,dc=domain,dc=com)))`
+
 ### 14. Dial-in Bağlantı Hakkı Olan Kullanıcı Hesapları
 Dial-in bağlantı hakkı olan kullanıcılar tespit edilmelidir. Uzak erişimler için dial-in bağlantı yerine kurum ihtiyacına daha güvenilir bir şekilde vap verecek yöntemler (SSL VPN gibi) tercih edilmelidir.
+
+`Get-QADUser -IncludeAllProperties | ?{$_.msNPAllowDialin -eq $true} |Select Displayname,mailnickname`
 
 ### 15. Gereksiz Tanımlama Bilgisine Sahip Olan Kullanıcı Hesapları
 Kullanıcı hesaplarına ait bir çok bilgi, herhangi bir kullanıcı tarafından elde edilebilmektedir. Etki alanına gerçekleştirilen saldırılarda da bu bilgiler kullanılmaktadır. Kullanıcı hesaplarına ait gereksiz bilgilerin Aktif Dizin üzerinde saklanmaması tavsiye edilmektedir.
 
 ### 16. Eksik Tanımlama Bilgisine Sahip Olan Kullanıcı Hesapları
-Denetim yönü ile ele alındığında, kurum politikası ile belirlenmiş tanımlamalar her kullanıcı hesabında bulunmalı, standart tanmları bulunmayan kullanıcı hesapları tespit edilmelidir.
+Denetim yönü ile ele alındığında, kurum politikası ile belirlenmiş tanımlamalar her kullanıcı hesabında bulunmalı, standart tanımları bulunmayan kullanıcı hesapları tespit edilmelidir.
 
 ### 17. İsimlendirme Standardına Uymayan Kullanıcı Hesapları
 Kurum politikası gereği kullanıcı hesaplarının nasıl oluşturulacağı belirlenmelidir. Sicil numarasının kullanılması (36146), personelin ad ve soyadının farklı şekillerde kullanılması (remzi.karadayioglu, rkaradayioglu, r.karadayioglu, karadayioglu.remzi,…) bir standart olarak belirlenmelidir. Bunun yanında aynı isim ve soyisme, iki ve daha fazla isme veya soyisme sahip personel için de standartın oluşturulması tavsiye edilmektedir. Belirlenen isimlendirme standardına uymayan kullanıcı hesapları tespit edilmelidir.
 
 ### 18. Kritik Gruplara Üye Olan Ortak Kullanılan Kullanıcı Hesapları
 Etki alanında bazı grupların yetkileri diğerlerinden daha fazla öneme sahip olmaktadır. Bu gruplardan bazıları yerleşik (built-in) gruplar (Domain Admins, Enterprise Admins, …) olablildiği gibi, bazı gruplar (Oracle Admins, Microsoft Sistem Yöneticileri, Aktif Cihaz Yönetim Grubu,… ) ise daha sonradan oluşturulmuş olabilir. Etki alanında kritik yetkilere sahip olan gruplar belirlenmeli ve bu gruplara üye olan kullanıcı hesapları tespit edilmelidir.
+
+`Get-ADGroupMember "Domain ADmins" | select name,distinguishedName`
 
 ### 19. Hiçbir Gruba Üye Olmayan Kullanıcı Hesapları
 Grup üyeliği bulunmayan kullanıcı hesapları tespit edilmelidir. 
