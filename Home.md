@@ -121,6 +121,10 @@ Aktif Dizin üzerindeki nesnelerin güvenilir bir şekilde yönetilmesi için bi
 
 Denetim sonucunda gerçekleştirilmesi gereken işlemler kurum politikasında belirtilmelidir. Örneğin, uzun süre oturum açmayan kullanıcı hesapları tespit edildikten sonra bu hesaplar belli bir süre boyunca devre dışı bırakılabilir ve bir süre sonra da tamamen silinebilir. Benzer olarak tespit edilen nesnelerin ne zaman, hangi kullanıcı tarafından oluşturulduğu da incelenebilir. 
 
+**Not:** PowerShell windows ile birlikte kurulu halde gelmektedir. Komutlarını çalıştırabilmek için policy ayarlaması yapılması gerekmektedir.
+
+
+
 ## Active Directory Kullanıcı Hesapları ile ilgili Kontrol Maddeleri
 
 ### 1. Ortak Hesap Kullanan Kullanıcı Hesapları
