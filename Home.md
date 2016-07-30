@@ -1,4 +1,6 @@
-# ACTIVE DIRECTORY NEDİR?
+#ACTIVE DIRECTORY TEMEL KAVRAMLAR 
+
+##ACTIVE DIRECTORY NEDİR?
 Microsoft, Windows NT’nin ardından çıkardığı Windows 2000'le birlikte yeni bir directory sistemi olarak Active Directory sistemini geliştirdi. Active Directory®, network üzerindeki nesneler hakkında bilgileri saklayan ve bu bilgileri kullanıcılar, network yönetimi ve güvenlik için kullanmamazı sağlayan bir servistir. Aktif Dizi bünyesinde kullanıcılar, gruplar ve yapılandırma bilgileri gibi pek çok öğeyi barındır
 
 Aktif Dizin üzerinde tutulan temel nesneler aşağıdaki gibidir:
@@ -11,7 +13,7 @@ Aktif Dizin üzerinde tutulan temel nesneler aşağıdaki gibidir:
 * Etki alanları
 * Site’lar
 
-#Active Directory ne sağlar?
+##Active Directory ne sağlar?
 
 Active Directory'nin network yönetiminde kullanılan bir yönetim sistemi olduğunu ve network üzerindeki kaynakları (resources) yönettiğinden söz ettik. Örneğin şirket networkü içinde; bir dosyaya erişecek (izinleri olan) kullanıcıların tanımlanması gibi. İzinlerin yanı sıra Active Directory'de önemli şey kimlik denetimi (authentication) işlemidir. Kimlik denetimi sistem giriş ve yapılan işlemleri kullanıcı bazında kısıtlanmasında diğer bir deyişle yalnızca yetkili kullanıcıların network’ü kullanmasını sağlar.
 
@@ -35,7 +37,7 @@ Active Directory’ni sağladıklarını şu şekilde sıralayalım:
 
 Active directory bir database olarak gibide düşünülebilir. Active directory tek bir noktadan yönetim olanağı sağlar. Kullanıcıların tek bir oturumla dizin kaynaklarına erişebilmesine imkan verir.
 
-# Active Directory Özellikleri
+##Active Directory Özellikleri
 
 Active Directory belli özelliklere sahiptir:
 Merkezi Veri Depolama: Active Directory’de sistemde yer alan tüm veriler tek bir veritabanında saklanır. (NTDS.DIT). Merkezi bir veritabanı sayesinde kullanıcılar istedikleri nesneye kolayca erişebilirler.
@@ -61,14 +63,17 @@ Güvenlik entegrasyonu: Active Directory, Windows Server 2003 güvenliği ile en
 Tek bir noktadan erişim: “Single Sing On”. Tek bir logon ile bütün network’e erişim. Administrator’ün bir yerden yapacağı logon işlemi ile bütün network’ü yönetmesi anlamına gelir.
 Delegasyon: OU’lar sayesinde yönetim işlemlerinin bazıları (password değiştirmek, kullanıcı oluşturmak günlük işlemler) yerel birimlerdeki (OU) yetkili bir kullanıcıya devredilebilir.
 
-# Active Directory Destekli Teknolojiler 
+##Active Directory Destekli Teknolojiler 
 
 Active Directory’nin amacı standart bir sistem yönetimi (network yönetimi) sağlamaktır. Bu amaçla, Active Directory tasarımında belli standartlar söz konusudur.
 Active Directory’nin desteklediği teknolojiler şunlardır:
+
 **DHCP**
 DHCP (Dynamic Host Configuration Protocol) servisi IP adreslerinin merkezi olarak dağıtılmasını sağlar. DHCP servisi, DNS ile (Dinamik DNS) birlikte Active Directory sistemine destek olur.
+
 **DNS**
 DNS (Domain Name System) servisi ise domain adlarının temelini oluşturur. Ayrıca domain controller, üye bilgisayarlar ve client bilgisayarların kayıtları DNS üzerinde tutulur.
+
 **LDAP**
 LDAP (Lightweight Directory Access Protocol), endüstri standardı olmuş bir directory erişim protokolüdür. Active Directory bilgilerine erişim sağlar. Active directory "LDAP" uyumlu bir veritabanıdır. Active Directory'nin veritabanı "ntds.dit" dosyasıdır. Active directory kullanılan bir sistemde "ntds.dit" dosyasının yedeğinin alınması gerekmektedir.
 
@@ -76,7 +81,7 @@ LDAP (Lightweight Directory Access Protocol), endüstri standardı olmuş bir di
 Kerberos v5, domain içinde kimlik doğrulama (authentication) için kullanılan standart bir protokoldür. Kerberos v5 protokolü kullanıcıyı ve network servislerini tanımlar.
 Kerberos v5 kimlik doğrulama sistemi network servislerine erişim için ticket bilgisini kullanır. Bu bilgiler şifrelenmiş verilerdir. Kerberos v5 servisinin önemli bir kısmını Key Distribution Center (KDC) oluşturur. KDC, her Domain Controller üzerinde Active Directory servisinin bir parçası olarak çalışarak parolaları ve diğer hesap bilgilerini saklar.
 
-# Active Directory Bilinmesi Gereken Kavramlar
+## Active Directory Bilinmesi Gereken Kavramlar
 
 * Organizational unit (Ou) nedir?
 * Organizational unit (Ou) domain içerisinde kullanıcı, grup ve bilgisayarların yer aldığı konteynerlardır.
