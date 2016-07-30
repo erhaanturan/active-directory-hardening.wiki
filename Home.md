@@ -1,7 +1,7 @@
 #ACTIVE DIRECTORY TEMEL KAVRAMLAR 
 
-##ACTIVE DIRECTORY NEDİR?
-Microsoft, Windows NT’nin ardından çıkardığı Windows 2000'le birlikte yeni bir directory sistemi olarak Active Directory sistemini geliştirdi. Active Directory®, network üzerindeki nesneler hakkında bilgileri saklayan ve bu bilgileri kullanıcılar, network yönetimi ve güvenlik için kullanmamazı sağlayan bir servistir. Aktif Dizi bünyesinde kullanıcılar, gruplar ve yapılandırma bilgileri gibi pek çok öğeyi barındır
+##Active Directory Nedir?
+Microsoft, Windows NT’nin ardından çıkardığı Windows 2000'le birlikte yeni bir directory sistemi olarak Active Directory sistemini geliştirdi. Active Directory®, network üzerindeki nesneler hakkında bilgileri saklayan ve bu bilgileri kullanıcılar, network yönetimi ve güvenlik için kullanmamazı sağlayan bir servistir. Aktif Dizi bünyesinde kullanıcılar, gruplar ve yapılandırma bilgileri gibi pek çok öğeyi barındır.
 
 Aktif Dizin üzerinde tutulan temel nesneler aşağıdaki gibidir:
 
@@ -40,13 +40,15 @@ Active directory bir database olarak gibide düşünülebilir. Active directory 
 ##Active Directory Özellikleri
 
 Active Directory belli özelliklere sahiptir:
-Merkezi Veri Depolama: Active Directory’de sistemde yer alan tüm veriler tek bir veritabanında saklanır. (NTDS.DIT). Merkezi bir veritabanı sayesinde kullanıcılar istedikleri nesneye kolayca erişebilirler.
+
+**Merkezi Veri Depolama:** Active Directory’de sistemde yer alan tüm veriler tek bir veritabanında saklanır. (NTDS.DIT). Merkezi bir veritabanı sayesinde kullanıcılar istedikleri nesneye kolayca erişebilirler.
 Ölçeklenebilirlik: Active Directory, farklı network gereksinimlerini karşılamak üzere ölçeklenebilme (scalability) yeteneğine sahiptir. Domain, OU ve tree yapıları sayesinde küçük, orta ve büyük ölçekli kurumsal network’lere uygulanabilir.
 
 **Genişletilebilirlik:** Active Directory veritabanının yapısı genişletilebilme özelliğine sahiptir. Belli bir şemaya sahip olan veritabanına ek özellikler eklenebilir.
 
 **Hiyerarşik:** Domain yapısı hiyerarşiktir. Bu aynı zamanda hiyerarşik bir adlandırma sistemini de destekler. DNS domain’leri gibi Internet modeliyle domain’lerin adlandırılmasını sağlar. Fc-holding.com, izmir.fc-holding.com gibi.
-Yönetilebilirlik: Active Directory domain’leri sistem yöneticisi tarafından birçok araçla yönetilebilir. Bu işlemler bir yerden ve bir logon ile (single sign on) yapılabilir.
+
+**Yönetilebilirlik:** Active Directory domain’leri sistem yöneticisi tarafından birçok araçla yönetilebilir. Bu işlemler bir yerden ve bir logon ile (single sign on) yapılabilir.
 
 **Domain Name System (DNS) ile entegrasyon:** Active Directory, standart bir bir Internet (TCP/IP) servisi olan DNS ile entegre çalışır. Her ikisi de aynı hiyerarşik adlandırma yapısını kullanır. Özellikle adlandırma (adların çözülmesi) ve içerdiği server kayıtları aracılığıyla serverların bulunması işlemlerinde DNS önemli bir servistir.
 Politika-tabanlı yönetim: Kullanıcı ve bilgisayarların bir site, domain ya da OU içerisindeki işlemlerini kısıtlayan merkezi politikalar düzenlenebilir. Böylece kullanıcıların yalnızca izin verilen işlemleri ve bilgisayar ayarların yapması sağlanır.
@@ -55,13 +57,14 @@ Politika-tabanlı yönetim: Kullanıcı ve bilgisayarların bir site, domain ya 
 
 **Active Directory sistemi belli teknolojilere dayanır:**
 Esnek ve güvenli kimlik doğrulama (yetkilendirme): Active Directory birçok kimlik doğrulama protokolünü kullanır. Kerberos v5, SSL v3 ve TLS v3 sertifikaları bunlardan bazılarıdır.
-Güvenlik entegrasyonu: Active Directory, Windows Server 2003 güvenliği ile entegre çalışır. Dizinde yer alan her bir nesne için erişim kontrol edilebilir.
+Güvenlik entegrasyonu: Active Directory, Windows Server 2012 güvenliği ile entegre çalışır. Dizinde yer alan her bir nesne için erişim kontrol edilebilir.
 
 **Diğer dizin servisleriyle birlikte çalışabilme:** Active Directory LDAP v3 ve NSPI üzerine kuruludur. Bu protokolleri kullanan diğer dizin servisleriyle birlikte çalışabilir.
 İmzalanmış ve şifrelenmiş LDAP trafiği: Varsayım olarak tüm LDAP trafiği sayısal olarak imzalı (signed) ve şifrelidir (encrypted).
 
-Tek bir noktadan erişim: “Single Sing On”. Tek bir logon ile bütün network’e erişim. Administrator’ün bir yerden yapacağı logon işlemi ile bütün network’ü yönetmesi anlamına gelir.
-Delegasyon: OU’lar sayesinde yönetim işlemlerinin bazıları (password değiştirmek, kullanıcı oluşturmak günlük işlemler) yerel birimlerdeki (OU) yetkili bir kullanıcıya devredilebilir.
+**Tek bir noktadan erişim:** “Single Sing On”. Tek bir logon ile bütün network’e erişim. Administrator’ün bir yerden yapacağı logon işlemi ile bütün network’ü yönetmesi anlamına gelir.
+
+**Delegasyon:** OU’lar sayesinde yönetim işlemlerinin bazıları (password değiştirmek, kullanıcı oluşturmak günlük işlemler) yerel birimlerdeki (OU) yetkili bir kullanıcıya devredilebilir.
 
 ##Active Directory Destekli Teknolojiler 
 
@@ -69,15 +72,19 @@ Active Directory’nin amacı standart bir sistem yönetimi (network yönetimi) 
 Active Directory’nin desteklediği teknolojiler şunlardır:
 
 **DHCP**
+
 DHCP (Dynamic Host Configuration Protocol) servisi IP adreslerinin merkezi olarak dağıtılmasını sağlar. DHCP servisi, DNS ile (Dinamik DNS) birlikte Active Directory sistemine destek olur.
 
 **DNS**
+
 DNS (Domain Name System) servisi ise domain adlarının temelini oluşturur. Ayrıca domain controller, üye bilgisayarlar ve client bilgisayarların kayıtları DNS üzerinde tutulur.
 
 **LDAP**
+
 LDAP (Lightweight Directory Access Protocol), endüstri standardı olmuş bir directory erişim protokolüdür. Active Directory bilgilerine erişim sağlar. Active directory "LDAP" uyumlu bir veritabanıdır. Active Directory'nin veritabanı "ntds.dit" dosyasıdır. Active directory kullanılan bir sistemde "ntds.dit" dosyasının yedeğinin alınması gerekmektedir.
 
 **Kerberos v5**
+
 Kerberos v5, domain içinde kimlik doğrulama (authentication) için kullanılan standart bir protokoldür. Kerberos v5 protokolü kullanıcıyı ve network servislerini tanımlar.
 Kerberos v5 kimlik doğrulama sistemi network servislerine erişim için ticket bilgisini kullanır. Bu bilgiler şifrelenmiş verilerdir. Kerberos v5 servisinin önemli bir kısmını Key Distribution Center (KDC) oluşturur. KDC, her Domain Controller üzerinde Active Directory servisinin bir parçası olarak çalışarak parolaları ve diğer hesap bilgilerini saklar.
 
@@ -116,7 +123,7 @@ Active directory kurulumu için gerekli ekipmanlar nelerdir?
 5. Network kartı,
 6. Sabit iç ip adresi.
 
-# ACTIVE DIRECTORY'NIN SIKILAŞTIRILMASI
+# ACTIVE DIRECTORY'NİN SIKILAŞTIRILMASI
 
 ## Active Directory Kontrol Maddeleri
 
@@ -132,10 +139,12 @@ Denetim sonucunda gerçekleştirilmesi gereken işlemler kurum politikasında be
 
 ## Active Directory Kullanıcı Hesapları ile ilgili Kontrol Maddeleri
 
-### 1. Ortak Hesap Kullanan Kullanıcı Hesapları
+Saldırı yüzeyi içeren kullanıcılar, bilgisayar hesapları, gruplar, OU'lar tespit edilerek ilgili aksiyon değerlendirilmeli ve önlemler uygulanmalıdır.
+
+### 1. Ortak Hesap Kullanan Kullanıcı Hesaplarının Tespit Edilmesi
 Ortak hesap kullanımı özellikle yardım masası veya teknik destek gibi vardiyalı çalışan bölümlerde sık karşılaılabilen durumlardandır. Kurum içerisinde ortak kullanılan kullanıcı hesapları tespit edilmelidir. Aksi halde işlemi gerçekleştiren kullanıcının kimliğinin tespit edilmesi kayıdı tutulan başka faktörlerle (IP adresi, çalışılan saat dilimi, …) mümkün olabilmektedir.
 
-### 2. Uzun Süredir Oturum Açmamış Kullanıcı Hesapları
+### 2. Uzun Süredir Oturum Açmamış Kullanıcı Hesaplarının Tespit Edilmesi
 Kurum içerisinde uzun bir süre (3 hafta gibi) oturum açmayan kullanıcı hesapları tespit edilmelidir. Bu süre kurum politikasına göre değişiklik gösterebilir. Tatil izinleri, yurt dışı gezileri gibi durumlar göz önüne alınarak bu süre ve kapsam belirlenmelidir.
 
 
@@ -147,12 +156,12 @@ Belli bir süredir (90 gündür) inaktif olan kullanıcıları listeler:
 
 İlgili tarihten beri (10/15/2016 den beri) inaktif olan kullanıcıları listeler:
 
-### 3. Parolasını Hiç Değiştirmemiş Olan Kullanıcı Hesapları
+### 3. Parolasını Hiç Değiştirmemiş Olan Kullanıcı Hesaplarının Tespit Edilmesi
 Bir çok kurumda bir kullanıcı hesabı oluşturulurken standart bir parola ile oluşturulurlar. Bu parola o hesabın sahibi olan kullanıcı tarafından ilk oturumda değiştirilmesi gerekmektedir. Parolasını hiç değiştirmemiş olan kullanıcı hesapları tespit edilmelidir.
 
 `Search-ADAccount -PasswordNeverExpires | FT Name,ObjectClass -A`
 
-### 4. Uzun Süredir Parolasını Değiştirmeyen Kullanıcı Hesapları
+### 4. Uzun Süredir Parolasını Değiştirmeyen Kullanıcı Hesaplarının Tespit Edilmesi
 Kurum politikasına uygun olacak şekilde kurum içerisinde bir parola politikası oluşturulmalı ve uygulanmalıdır. Parola politikasında parola değiştirme süresi için uygun bir değer verilmelidir. Belirlenen süre boyunca parolasını değiştirmeyen kullanıcı hesapları tespit edilmelidir. Uzun süredir parolasını değiştirmeyen ve parolası saldırganlar tarafından bir şekilde ele geçirilmiş olan bu kullanıcı hesapları etki alanına karşı gerçekleştirilebilecek sonraki saldırılarda kullanılabilmektedir.
 
 `Search-ADAccount –PasswordExpired`
@@ -179,7 +188,7 @@ Parola politikasına rağmen parolası sona ermeyen kullanıcı hesapları tespi
 
 `Search-ADAccount -PasswordNeverExpires | FT Name,ObjectClass -A`
 
-### 8. Parolası Olmayan Kullanıcı Hesapları
+### 8. Parolası Olmayan Kullanıcı Hesaplarının Tespit Edilmesi
 Parola politikası sebebiyle, kurumlarda çok sık karşılaşılan bir durum olmasa da, parolası boş olan kullanıcı hesaplarının varlığı tespit edilmelidir ve zorunlu hale getirilmelidir.
 
 `$Users = Get-ADUser -searchscope subtree -ldapfilter "(&(objectCategory=User)(userAccountControl:1.2.840.113556.1.4.803:=32))" `
@@ -191,10 +200,10 @@ Parola politikası sebebiyle, kurumlarda çok sık karşılaşılan bir durum ol
     `Set-ADAccountControl $User.samaccountname -PasswordNotRequired $false`
     `}`
 
-### 9. Parolası Olmak Zorunda Olmayan Kullanıcı Hesapları
+### 9. Parolası Olmak Zorunda Olmayan Kullanıcı Hesaplarının Tespit Edilmesi
 Önceki kontrol maddesine benzer olarak, parolası olmak zorunda olmayan kullanıcı hesapları tespit edilmelidir.Yukarıdaki script kullanılabilir.
 
-### 10. Süresi Geçmiş Kullanıcı Hesapları
+### 10. Süresi Geçmiş Kullanıcı Hesaplarının Tespit Edilmesi
 Kurum politikası gereği bazı kullanıcı hesapları (danışman, sistem destek, stajyer vs) süreli olarak oluşturulabilmektedir. Bu süre sonrasında bu hesaplar ile işlem yapılamamaktadır. Kurumda süresi geçmiş olan (expire) kullanıcı hesapları tespit edilmelidir.
 
 `Search-ADAccount –AccountExpired` 
@@ -202,41 +211,41 @@ Kurum politikası gereği bazı kullanıcı hesapları (danışman, sistem deste
 Powershell komutu expire olmuş accountları listeler.     
 
 
-### 11. İşten Ayrılmış Kullanıcı Hesapları
+### 11. İşten Ayrılmış Kullanıcı Hesaplarının Tespit Edilmesi
 Kurumların çoğunda merkezi kimlik yönetimi henüz tam anlamıyla aktif bir şekilde kullanılmamaktadır. İşten ayrılmış olan kullanıcı hesabı ile gerçekleştirilebilecek işlemler sonucunda  kurum ve kurum çalışanları zor durumda kalabilmektedir. Bu sebeple, kurum ile ilişkisi kesilen kullanıcı hesapları tespit edilmelidir. Bunun yanında yetkilendirme işlemleri için kullanıcıdan bağımsız tasarımların kullanılması güvenliği arttırmaktadır.
 
 `Disable-ADAccount -Identity burak ugur `
 
  AD kullanıcı hesabını devre dışı(disable) bırakır.
 
-### 12. Kurum Personeli Olmayan Kullanıcı Hesapları
+### 12. Kurum Personeli Olmayan Kullanıcı Hesaplarının Tespit Edilmesi
 Danışmanlık, sistem destek, stajyerlik gibi sebeplerle etki alanında oluşturulan kullanıcı hesapları tespit edilmelidir. Bu hesaplar oluşturulurken süreli bir şekilde oluşturulması tavsiye edilmektedir. Ayrıca bu hesaplar için özel yapısal birimlerin (OU) oluşturulması ve bu OU altındaki nesnelere sıkılaştırılmış grup ilkelerinin uygulanması tavsiye edilmektedir.
 
-### 13. Users” Konteynırında Bulunan Kullanıcı Hesapları
+### 13. Users” Konteynırında Bulunan Kullanıcı Hesaplarının Tespit Edilmesi
 Bir kullanıcı oluşturulduğunda varsayılan olarak “Users” adlı verilen konteynır altında oluşmaktadır. Bir konteynır içerisindeki nesnelere varsayılan grup ilkeleri uygulandığı için “Users” altında kullanıcı hesabının bulunması kontrol eksiliğine sebep olmaktadır. Bu sebeple, “Users” konteynırında bulunan kullanıcı hesapları tespit edilmelidir. Etki alanına yeni eklenen kullanıcı hesapları üzerindeki denetimleri arttırmak için ve etki alanına eklenen ancak henüz faal olmayan nesneleri daha iyi takip edebilmek için; bu hesapların sıkılaştırılmış bir OU altında oluşturulması tavsiye edilmektedir. Kullanıcı hesabı ile işlem yapıldıktan ve grup ilkesi alındıktan sonra ilgili OU altına eklenmesi güvenliği arttırmaktadır. 
 
 `(!(|(memberof=CN=Group1,dc=domain,dc=com)(memberof=CN=Group3,dc=domain,dc=com)(memberof=CN=Group3,dc=domain,dc=com)))`
 
-### 14. Dial-in Bağlantı Hakkı Olan Kullanıcı Hesapları
+### 14. Dial-in Bağlantı Hakkı Olan Kullanıcı Hesaplarının Tespit Edilmesi
 Dial-in bağlantı hakkı olan kullanıcılar tespit edilmelidir. Uzak erişimler için dial-in bağlantı yerine kurum ihtiyacına daha güvenilir bir şekilde vap verecek yöntemler (SSL VPN gibi) tercih edilmelidir.
 
 `Get-QADUser -IncludeAllProperties | ?{$_.msNPAllowDialin -eq $true} |Select Displayname,mailnickname`
 
-### 15. Gereksiz Tanımlama Bilgisine Sahip Olan Kullanıcı Hesapları
+### 15. Gereksiz Tanımlama Bilgisine Sahip Olan Kullanıcı Hesaplarının Tespit Edilmesi
 Kullanıcı hesaplarına ait bir çok bilgi, herhangi bir kullanıcı tarafından elde edilebilmektedir. Etki alanına gerçekleştirilen saldırılarda da bu bilgiler kullanılmaktadır. Kullanıcı hesaplarına ait gereksiz bilgilerin Aktif Dizin üzerinde saklanmaması tavsiye edilmektedir.
 
-### 16. Eksik Tanımlama Bilgisine Sahip Olan Kullanıcı Hesapları
+### 16. Eksik Tanımlama Bilgisine Sahip Olan Kullanıcı Hesaplarının Tespit Edilmesi
 Denetim yönü ile ele alındığında, kurum politikası ile belirlenmiş tanımlamalar her kullanıcı hesabında bulunmalı, standart tanımları bulunmayan kullanıcı hesapları tespit edilmelidir.
 
-### 17. İsimlendirme Standardına Uymayan Kullanıcı Hesapları
+### 17. İsimlendirme Standardına Uymayan Kullanıcı Hesaplarının Tespit Edilmesi
 Kurum politikası gereği kullanıcı hesaplarının nasıl oluşturulacağı belirlenmelidir. Sicil numarasının kullanılması (36146), personelin ad ve soyadının farklı şekillerde kullanılması (remzi.karadayioglu, rkaradayioglu, r.karadayioglu, karadayioglu.remzi,…) bir standart olarak belirlenmelidir. Bunun yanında aynı isim ve soyisme, iki ve daha fazla isme veya soyisme sahip personel için de standartın oluşturulması tavsiye edilmektedir. Belirlenen isimlendirme standardına uymayan kullanıcı hesapları tespit edilmelidir.
 
-### 18. Kritik Gruplara Üye Olan Ortak Kullanılan Kullanıcı Hesapları
+### 18. Kritik Gruplara Üye Olan Ortak Kullanılan Kullanıcı Hesaplarının Tespit Edilmesi
 Etki alanında bazı grupların yetkileri diğerlerinden daha fazla öneme sahip olmaktadır. Bu gruplardan bazıları yerleşik (built-in) gruplar (Domain Admins, Enterprise Admins, …) olablildiği gibi, bazı gruplar (Oracle Admins, Microsoft Sistem Yöneticileri, Aktif Cihaz Yönetim Grubu,… ) ise daha sonradan oluşturulmuş olabilir. Etki alanında kritik yetkilere sahip olan gruplar belirlenmeli ve bu gruplara üye olan kullanıcı hesapları tespit edilmelidir.
 
 `Get-ADGroupMember "Domain ADmins" | select name,distinguishedName`
 
-### 19. Hiçbir Gruba Üye Olmayan Kullanıcı Hesapları
+### 19. Hiçbir Gruba Üye Olmayan Kullanıcı Hesaplarının Tespit Edilmesi
 Grup üyeliği bulunmayan kullanıcı hesapları tespit edilmelidir. 
 
 `$DomainsAdminsDn = (Get-ADGroup 'Domain Admins').DistinguishedName`
@@ -244,50 +253,50 @@ Grup üyeliği bulunmayan kullanıcı hesapları tespit edilmelidir.
 `# OR`
 `Get-ADUser -LDAPFilter "(!(memberof=$DomainsAdminsDn))"`
 
-### 20. Üyesi Olmayan Gruplar
+### 20. Üyesi Olmayan Grupların Tespit Edilmesi
 İçerisinde hiçbir üyesi olmayan, boş gruplar tespit edilmelidir. 
 
 `Get-ADGroup -Filter {GroupCategory -eq 'Security'} | ?{@(Get-ADGroupMember $_).Length -eq 0}`
 
-### 21. İsimlendirme Standardına Uymayan Gruplar
+### 21. İsimlendirme Standardına Uymayan Grupların Tespit Edilmesi
 Kullanıcı hesaplarında olduğu gibi, kurum tarafından oluşturulmuş olan isimlendirme standardına uygulan gruplar tespit edilmelidir.
 
-### 22. Kritik Grupların Yetkilendirmeleri
+### 22. Kritik Grupların Yetkilendirmelerinin Tespit Edilmesi
 Etki alanında kullanıcı yerine, grup ve rol bazlı bir yetkilendirme yapılması gerektiği daha önceden belirtilmişti. Bu grupların etki alanındaki yetkileri tespit edilmelidir.
 
-### 23. Uzun Süredir Kullanılmayan Bilgisayar Hesapları
+### 23. Uzun Süredir Kullanılmayan Bilgisayar Hesaplarının Tespit Edilmesi
 Kullanıcı hesaplarında olduğu gibi, uzun süredir kullanılmayan bilgisayar hesapları tespit edilmelidir.
 
 `$then = (Get-Date).AddDays(-60) # The 60 is the number of days from today since the last logon.`
 
 `Get-ADComputer -Property Name,lastLogonDate -Filter {lastLogonDate -lt $then} | FT Name,lastLogonDate`
 
-### 24. Adı Standarta Uymayan Bilgisayar Hesapları
+### 24. Adı Standarta Uymayan Bilgisayar Hesaplarının Tespit Edilmesi
 Kullanıcı hesaplarında ve gruplarda olduğu gibi, kurum tarafından oluşturulmuş olan isimlendirme standardına uygulan gruplar tespit edilmelidir.
 
-### 25. Devre Dışı Bırakılmış Bilgisayar Hesapları
+### 25. Devre Dışı Bırakılmış Bilgisayar Hesaplarının Tespit Edilmesi
 Kullanıcı hesaplarında olduğu gibi, devre dışı (disabled) bırakılmış olan bilgisayar hesapları tespit edilmelidir.
 
 `Get-QADComputer -ldapFilter ‘(userAccountControl:1.2.840.113556.1.4.803:=2)’`
 
-### 26. “Computers” Konteynırında Bulunan Bilgisayar Hesapları
+### 26. “Computers” Konteynırında Bulunan Bilgisayar Hesaplarının Tespit Edilmesi
 “Users” konteynırında bulunan kullanıcı hesaplarında olduğu gibi, “Computers” konteynırında bulunan bilgisayar hesapları tespit edilmelidir.
 
 `Get-ADComputer -Filter * -Properties MemberOf | Where-Object { $_.MemberOf -NotIn "{CN=GROUP NAME,OU=Computer Groups,OU=Groups,DC=DOMAIN,DC=local}" }`
 
-### 27. İçerisinde Nesne Bulunmayan Yapısal Birimler
+### 27. İçerisinde Nesne Bulunmayan Yapısal Birimlerin Tespit Edilmesi
 Gruplarda olduğu gibi, içerisinde hiçbir üyesi olmayan, boş yapısal birimler (OU) tespit edilmelidir. 
 
 `Get-ADOrganizationalUnit -Filter * | `
 `Where-Object {-not ( Get-ADObject -Filter * -SearchBase $_.Distinguishedname -SearchScope OneLevel -ResultSetSize 1 )}`
 
-### 28. Adı Standarta Uymayan Yapısal Birimler
+### 28. Adı Standarta Uymayan Yapısal Birimlerin Tespit Edilmesi
 Kullanıcı ve bilgisayar hesaplarında, gruplarda olduğu gibi, kurum tarafından oluşturulmuş olan isimlendirme standardına uygulan gruplar tespit edilmelidir.
 
-### 29. Site İçerisinde Belirtilmemiş Olan Yerel Ağlar
+### 29. Site İçerisinde Belirtilmemiş Olan Yerel Ağların Tespit Edilmesi
 Site, birbiri ile ağ iletişimi kuvvetli olan fiziksel yapılardır. Site, ağın hızına ve trafik kapasitesine göre tasarlanır. Özellikle oturum açma ve replikasyon işlemlerinin daha hızlı gerçekleşebilmesi için Site yapısının iyi tasarlanması gerekmektedir. Bir Site içerisinde bir veya daha fazla alt ağ (subnet) bulunabilmektedir. Böylece bir kullanıcı aynı site içerisinde bulunduğu etki alanı denetleyicisini (DC) kullanarak kimlik doğrulatır. Benzer olarak bir etki alanı denetleyicisi aynı site içerisindeki bir etki alanı denetleyicisi ile replikasyon işlemini gerçekleştirmek için oluşturulan Site ve Subnet bilgilerini kullanılır. Aynı site içerisinde etki alanı denetleyicisi bulunamazsa, farklı site üzerindeki etki alanı denetleyicisi arayışında bulunulur.Kurum içerisindeki her bir yerel ağ (LAN), içerisinde etki alanı denetleyicisi bulundurmasa dahi, Aktif Dizin üzerinde tanımlanması tavsiye edilmektedir. Bu sebeple, Site içerisinde belirtilmemiş yerel ağlar tespit edilmelidir. 
 
-### 30. DNS Üzerinde Kaydedilmemiş Yerel Ağlar
+### 30. DNS Üzerinde Kaydedilmemiş Yerel Ağların Tespit Edilmesi
 Alan Adı Sistemi (Domain Name System - DNS); ağdaki bilgisayarları ve ağ hizmetlerini adlandırmak için kullanılan bir sistemdir. DNS, Aktif Dizin yapısı için zorunlu bir roldür. Microsoft ortamlarında, istemciler ağdaki etki alanı denetleyicilerinin ve diğer servis sunucularının yerlerini DNS kullanarak tespit ederler. Eğer DNS üzerinde bir problem oluşursa, erişimlerde problem yaşanacaktır. Aktif Dizin ile entegre olarak oluşturulan Microsoft DNS üzerinde tüm yerel ağlara ait kayıtların bulunması tavsiye edilmektedir. Bu sebeple, DNS üzerinde kayıtlı olmayan kuruma ait yerel ağlar tespit edilmelidir.
 
 ## BIOS Yapılandırma Kontrol Maddeleri
