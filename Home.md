@@ -162,6 +162,10 @@ Parola politikası sebebiyle, kurumlarda çok sık karşılaşılan bir durum ol
 ### 10. Süresi Geçmiş Kullanıcı Hesapları
 Kurum politikası gereği bazı kullanıcı hesapları (danışman, sistem destek, stajyer vs) süreli olarak oluşturulabilmektedir. Bu süre sonrasında bu hesaplar ile işlem yapılamamaktadır. Kurumda süresi geçmiş olan (expire) kullanıcı hesapları tespit edilmelidir.
 
+`Search-ADAccount –AccountExpired` 
+
+Powershell komutu expire olmuş accountları listeler.     
+
 
 ### 11. İşten Ayrılmış Kullanıcı Hesapları
 Kurumların çoğunda merkezi kimlik yönetimi henüz tam anlamıyla aktif bir şekilde kullanılmamaktadır. İşten ayrılmış olan kullanıcı hesabı ile gerçekleştirilebilecek işlemler sonucunda  kurum ve kurum çalışanları zor durumda kalabilmektedir. Bu sebeple, kurum ile ilişkisi kesilen kullanıcı hesapları tespit edilmelidir. Bunun yanında yetkilendirme işlemleri için kullanıcıdan bağımsız tasarımların kullanılması güvenliği arttırmaktadır.
